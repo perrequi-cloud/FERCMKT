@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { cierre, enlaces, precio, preguntas } from '../data/contenido';
 import { Boton, Contador, Titulo } from './piezas';
+import { Redes } from './Redes';
 
 export function Precio() {
   return (
@@ -78,11 +79,7 @@ export function Cierre() {
       </div>
       <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 border-t border-white/15 px-6 py-10 sm:px-10 lg:px-16">
         <img src="/media/logo.webp" alt="FERCMKT" width={600} height={86} loading="lazy" className="h-auto w-28" />
-        <nav aria-label="Redes sociales" className="flex gap-6 font-semibold">
-          <a href={enlaces.instagram} target="_blank" rel="noopener noreferrer" className="py-2 transition-colors hover:text-lima">Instagram</a>
-          <a href={enlaces.tiktok} target="_blank" rel="noopener noreferrer" className="py-2 transition-colors hover:text-lima">TikTok</a>
-          <a href={enlaces.facebook} target="_blank" rel="noopener noreferrer" className="py-2 transition-colors hover:text-lima">Facebook</a>
-        </nav>
+        <Redes />
       </div>
     </footer>
   );
