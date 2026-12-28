@@ -56,7 +56,7 @@
 /* Proyectos: el que miras se abre */
 @media (min-width: 1024px) {
   .paneles > * { flex: 1 1 0; transition: flex-grow .8s cubic-bezier(.2,.8,.2,1); }
-  .paneles > [data-abierto='true'] { flex-grow: 1.9; }
+  .paneles > [data-abierto='true'] { flex-grow: 2.1; }
 }
 
 .pregunta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
