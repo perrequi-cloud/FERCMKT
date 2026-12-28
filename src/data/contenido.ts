@@ -54,9 +54,9 @@ export const proyectos: Proyecto[] = [
   {
     id: 'alma',
     marca: 'Centro Psicológico Alma',
-    titulo: 'Una duda de muchos papás, resuelta en segundos',
-    resumen: '¿El colegio te pidió un informe psicológico? La psicóloga explica qué es y cómo se hace, en palabras simples.',
-    datos: ['Edición', 'Color', 'Subtítulos'],
+    titulo: 'Un centro psicológico que se presenta solo',
+    resumen: 'A quién atienden, cómo trabajan y cómo empezar, contado en 40 segundos y en palabras simples.',
+    datos: ['Edición', 'Color', 'Subtítulos e imágenes de apoyo'],
   },
   {
     id: 'jya',
