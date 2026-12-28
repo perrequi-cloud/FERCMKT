@@ -35,8 +35,9 @@ export const portada = {
 };
 
 export const resultados = [
-  { valor: 1.5, decimales: 1, antes: '', despues: ' M', texto: 'visualizaciones orgánicas en un solo reel', marca: 'Sozey Motos' },
-  { valor: 85, decimales: 0, antes: '', despues: '', texto: 'conversaciones iniciadas en 6 días', marca: 'Stone Rock Bar' },
+  // Meta Business Suite, del 1 de enero al 27 de diciembre de 2026. 1164 de 1182 contactos fueron orgánicos (98 %).
+  { valor: 5.2, decimales: 1, antes: '', despues: ' M', texto: 'visualizaciones en Facebook durante 2026', marca: 'Sozey Motos' },
+  { valor: 1308, decimales: 0, antes: '', despues: '', texto: 'conversaciones iniciadas en 2026. El 98 % de los contactos llegó sin anuncios', marca: 'Sozey Motos' },
   { valor: 0.59, decimales: 2, antes: 'S/', despues: '', texto: 'costó cada conversación en Meta Ads', marca: 'Stone Rock Bar' },
 ];
 
@@ -64,6 +65,14 @@ export const proyectos: Proyecto[] = [
     titulo: 'Un video que da ganas de viajar',
     resumen: 'De una idea simple a un reel con ritmo, destinos en pantalla y una invitación directa a escribir.',
     datos: ['Edición', 'Color', 'Subtítulos y gráficos'],
+  },
+  {
+    id: 'jibarito',
+    marca: 'El Jibarito',
+    titulo: 'Un reel que abre el apetito',
+    resumen: 'Los platos en primer plano, el ambiente del local y la dirección para llegar. Es el video más visto de su página en 2026.',
+    datos: ['21.8 mil visualizaciones', '10.2 mil espectadores', '13 veces más visualizaciones en su página que en 2025'],
+    nota: 'Datos de Meta Business Suite, del 1 de enero al 27 de diciembre de 2026. Incluye publicidad pagada.',
   },
   {
     id: 'sozey',
