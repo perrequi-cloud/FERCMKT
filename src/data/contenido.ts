@@ -102,7 +102,7 @@ export const servicios = {
 };
 
 export const sobreMi = {
-  frase: 'No hago simples posteos. Uno estrategia, video y publicidad para que cada contenido cumpla un objetivo.',
+  frase: 'No hago simples posteos. Combino estrategia, video y publicidad para que cada contenido cumpla un objetivo.',
   firma: 'Soy Fer. Trabajo con pocos negocios a la vez para cuidar cada detalle.',
 };
 
