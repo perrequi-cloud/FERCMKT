@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Cottorway';
-  src: url('/fonts/cottorway-xtrabold.woff2') format('woff2');
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-800.woff2') format('woff2');
   font-weight: 800;
   font-display: swap;
 }
@@ -12,14 +12,14 @@
   --color-fondo: #0d0d0d;
   --color-panel: #191919;
   --color-gris: #a6a6a6;
-  --font-titulo: 'Cottorway', 'Manrope', sans-serif;
+  --font-titulo: 'Outfit', 'Manrope', sans-serif;
   --font-texto: 'Manrope', system-ui, sans-serif;
 }
 
 @layer base {
   html { background: var(--color-fondo); scroll-behavior: smooth; }
   body { font-family: var(--font-texto); background: var(--color-fondo); color: #fff; overflow-x: clip; }
-  h1, h2, h3, .titulo { font-family: var(--font-titulo); font-weight: 800; letter-spacing: -0.01em; line-height: 1.02; text-wrap: balance; }
+  h1, h2, h3, .titulo { font-family: var(--font-titulo); font-weight: 800; letter-spacing: -0.012em; line-height: 1.1; text-wrap: balance; }
   section[id] { scroll-margin-top: 4.5rem; }
   :focus-visible { outline: 2px solid var(--color-lima); outline-offset: 4px; border-radius: 6px; }
   button { cursor: pointer; }
@@ -36,12 +36,8 @@
   .velo-portada { background: linear-gradient(to top, var(--color-fondo), transparent 26%); }
 }
 
-/* Filas que corren */
-@keyframes correr { to { transform: translate3d(-50%, 0, 0); } }
-.corre { display: flex; width: max-content; animation: correr var(--dur, 40s) linear infinite; }
-.marcas:hover .corre { animation-play-state: paused; }
 .bordes { mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
-.contorno { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .22); }
+.contorno { color: var(--color-fondo); -webkit-text-stroke: 3px #3f3f3f; paint-order: stroke fill; }
 
 /* Botón: la luz pasa al acercarse */
 .boton { position: relative; overflow: hidden; isolation: isolate; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
@@ -68,6 +64,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .corre { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Fila gigante del cierre */
+@keyframes correr { to { transform: translate3d(-50%, 0, 0); } }
+.corre { display: flex; width: max-content; animation: correr var(--dur, 40s) linear infinite; }
+@media (prefers-reduced-motion: reduce) { .corre { animation: none; } }
