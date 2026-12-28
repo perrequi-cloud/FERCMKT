@@ -35,9 +35,9 @@ export function Proyectos() {
             <span className="absolute right-5 top-5 grid size-12 place-items-center rounded-full bg-black/50 backdrop-blur transition-colors duration-300 group-hover:bg-lima group-hover:text-black" aria-hidden="true">
               <Play className="size-5 translate-x-px fill-current" />
             </span>
-            <span className="absolute inset-x-0 bottom-0 block p-6 lg:min-w-[340px] lg:p-8">
+            <span className="absolute inset-x-0 bottom-0 block p-6 lg:w-[440px] lg:p-7">
               <span className="block font-semibold text-lima">{p.marca}</span>
-              <span className="titulo mt-2 block max-w-[17em] text-2xl leading-[1.12] lg:text-[1.75rem]">{p.titulo}</span>
+              <span className="titulo mt-2 block max-w-[17em] text-2xl leading-[1.12] transition-opacity duration-500 lg:min-h-[2.24em] lg:text-[1.75rem] lg:opacity-0 lg:group-data-[abierto=true]:opacity-100">{p.titulo}</span>
               <span className="sr-only">. Ver proyecto</span>
             </span>
           </motion.button>
