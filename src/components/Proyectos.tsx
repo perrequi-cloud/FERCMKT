@@ -12,11 +12,11 @@ export function Proyectos() {
   const fila = useRef<HTMLDivElement>(null);
   const vista = useInView(fila, { once: true, amount: 0.15 });
   return (
-    <section id="proyectos" className="pt-28 lg:pt-40">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-        <Titulo lineas={[{ t: 'Trabajo real,' }, { t: 'resultados reales.', lima: true }]} className="text-[clamp(2.4rem,9.5vw,3.6rem)] lg:text-7xl" />
+    <section id="proyectos" className="pt-32 lg:pt-56">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
+        <Titulo lineas={[{ t: 'Trabajo real,' }, { t: 'resultados reales.', lima: true }]} className="text-[clamp(2.4rem,9.5vw,3.6rem)] lg:text-6xl" />
       </div>
-      <div ref={fila} className="paneles mx-auto mt-10 flex max-w-[1400px] snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:px-10 lg:mt-14 lg:h-[640px] lg:gap-4 lg:overflow-visible">
+      <div ref={fila} className="paneles mx-auto mt-12 flex max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:px-10 lg:px-16 lg:mt-20 lg:h-[640px] lg:gap-6 lg:overflow-visible">
         {proyectos.map((p, i) => (
           <motion.button
             key={p.id}

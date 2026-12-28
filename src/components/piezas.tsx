@@ -20,7 +20,7 @@ export function Titulo({
   return (
     <Marca ref={ref} className={className}>
       {lineas.map((l, i) => (
-        <span key={l.t} className="-mb-[.12em] block overflow-hidden pb-[.14em]">
+        <span key={l.t} className="-mb-[.1em] block overflow-hidden pb-[.16em]">
           <motion.span
             className={`block ${l.lima ? 'text-lima' : ''}`}
             initial={quieto ? false : { y: '110%' }}
@@ -73,8 +73,8 @@ export function Boton({ href, children, claro = false }: { href: string; childre
 }
 
 /** Video sin sonido que solo corre mientras se ve (o mientras `activo`). */
-export function VideoVivo({ src, poster, className = '', activo = true, prioridad = false }: {
-  src: string; poster: string; className?: string; activo?: boolean; prioridad?: boolean;
+export function VideoVivo({ src, poster, className = '', activo = true, prioridad = false, sonido = false }: {
+  src: string; poster: string; className?: string; activo?: boolean; prioridad?: boolean; sonido?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visto = useInView(ref, { amount: 0.25 });
@@ -82,10 +82,16 @@ export function VideoVivo({ src, poster, className = '', activo = true, priorida
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    v.muted = true;
     if (visto && activo && !quieto) v.play().catch(() => {});
     else v.pause();
   }, [visto, activo, quieto]);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !sonido;
+    // Al activar el sonido, la frase empieza desde el inicio.
+    if (sonido) { v.currentTime = 0; v.play().catch(() => {}); }
+  }, [sonido]);
   return (
     <video
       ref={ref} src={src} poster={poster} muted loop playsInline

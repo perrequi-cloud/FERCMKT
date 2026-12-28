@@ -18,7 +18,7 @@ export function Menu() {
       transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${solido ? 'bg-fondo/85 backdrop-blur-md' : ''}`}
     >
-      <div className="mx-auto flex h-18 max-w-[1400px] items-center justify-between px-5 sm:px-10">
+      <div className="mx-auto flex h-18 max-w-[1400px] items-center justify-between px-6 sm:px-10 lg:px-16">
         <a href="#inicio" aria-label="FERCMKT, ir al inicio">
           <img src="/media/logo.webp" alt="FERCMKT" width={600} height={86} className="h-auto w-32 sm:w-36" />
         </a>
