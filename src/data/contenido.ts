@@ -116,7 +116,7 @@ export const sobreMi = {
 };
 
 export const precio = {
-  desde: 1200,
+  desde: 1500,
   titulo: 'Tu contenido, resuelto cada mes.',
   incluye: ['Videos y diseños listos para publicar', 'Estrategia, guion, grabación y edición', 'Trato directo conmigo'],
   nota: 'Contrato de 3 meses, con salida libre al terminar el primero. La inversión en anuncios va aparte.',
@@ -124,7 +124,7 @@ export const precio = {
 };
 
 export const preguntas = [
-  { p: '¿Cuánto cuesta trabajar contigo?', r: 'Desde S/1,200 al mes. Conversamos, veo qué necesitas y te envío una propuesta clara.' },
+  { p: '¿Cuánto cuesta trabajar contigo?', r: 'Desde S/1,500 al mes. Conversamos, veo qué necesitas y te envío una propuesta clara.' },
   { p: '¿También grabas los videos?', r: 'Sí. Escribo el guion, grabo en tu negocio y edito.' },
   { p: '¿La publicidad está incluida?', r: 'La gestión de campañas depende del plan. El dinero de los anuncios lo pagas directo a Meta y tú decides cuánto.' },
   { p: '¿Cómo empezamos?', r: 'Escríbeme por WhatsApp. En 15 minutos te muestro qué mejoraría en tus redes.' },
