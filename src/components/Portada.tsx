@@ -25,7 +25,7 @@ export function Portada() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, ease: CURVA }}
         >
-          <VideoVivo src="/media/hero.mp4" poster="/media/hero.webp" prioridad activo={!tapada} sonido={sonido} className="size-full object-cover object-right-top lg:object-top" />
+          <VideoVivo src="/media/hero.mp4" srcCelular="/media/hero-celular.mp4" poster="/media/hero.webp" prioridad activo={!tapada} sonido={sonido} className="size-full object-cover object-right-top lg:object-top" />
         </motion.div>
       </motion.div>
       <div className="velo-portada absolute inset-0" aria-hidden="true" />

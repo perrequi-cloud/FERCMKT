@@ -73,8 +73,8 @@ export function Boton({ href, children, claro = false }: { href: string; childre
 }
 
 /** Video sin sonido que solo corre mientras se ve (o mientras `activo`). */
-export function VideoVivo({ src, poster, className = '', activo = true, prioridad = false, sonido = false }: {
-  src: string; poster: string; className?: string; activo?: boolean; prioridad?: boolean; sonido?: boolean;
+export function VideoVivo({ src, srcCelular, poster, className = '', activo = true, prioridad = false, sonido = false }: {
+  src: string; srcCelular?: string; poster: string; className?: string; activo?: boolean; prioridad?: boolean; sonido?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visto = useInView(ref, { amount: 0.25 });
@@ -94,8 +94,11 @@ export function VideoVivo({ src, poster, className = '', activo = true, priorida
   }, [sonido]);
   return (
     <video
-      ref={ref} src={src} poster={poster} muted loop playsInline
+      ref={ref} poster={poster} muted loop playsInline
       preload={prioridad ? 'auto' : 'none'} aria-hidden="true" tabIndex={-1} className={className}
-    />
+    >
+      {srcCelular && <source src={srcCelular} media="(max-width: 639px)" type="video/mp4" />}
+      <source src={src} type="video/mp4" />
+    </video>
   );
 }
