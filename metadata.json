@@ -1,6 +1,6 @@
 {
-  "name": "FER — Marketing & Content Strategist",
-  "description": "Estrategia de contenido, gestión de redes sociales, publicidad digital y producción audiovisual para impulsar marcas y negocios.",
+  "name": "FERCMKT",
+  "description": "Página de FERCMKT. Los textos, precios y proyectos se editan en src/data/contenido.ts.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
