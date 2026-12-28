@@ -49,7 +49,7 @@ export function SobreMi() {
         </div>
         <p className="mt-10 max-w-md text-lg leading-relaxed text-white/85">{sobreMi.firma}</p>
       </div>
-      <FotoViva src="/media/fer-terraza.webp" alt="Fer trabajando con su laptop" />
+      <FotoViva src="/media/fer-polo.webp" alt="Fer trabajando con su laptop" />
     </section>
   );
 }

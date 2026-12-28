@@ -14,7 +14,7 @@ export function Proyectos() {
   return (
     <section id="proyectos" className="pt-32 lg:pt-56">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
-        <Titulo lineas={[{ t: 'Trabajo real,' }, { t: 'resultados reales.', lima: true }]} className="text-[clamp(2.4rem,9.5vw,3.6rem)] lg:text-6xl" />
+        <Titulo lineas={[{ t: 'Trabajo real,' }, { t: 'negocios reales.', lima: true }]} className="text-[clamp(2.4rem,9.5vw,3.6rem)] lg:text-6xl" />
       </div>
       <div ref={fila} className="paneles mx-auto mt-12 flex max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:px-10 lg:px-16 lg:mt-20 lg:h-[640px] lg:gap-6 lg:overflow-visible">
         {proyectos.map((p, i) => (
@@ -30,7 +30,7 @@ export function Proyectos() {
             transition={{ duration: 0.9, ease: CURVA, delay: i * 0.1 }}
             className="group relative h-[68svh] max-h-[620px] w-[80vw] max-w-[380px] shrink-0 snap-center overflow-hidden rounded-3xl bg-panel text-left lg:h-full lg:max-h-none lg:w-auto lg:max-w-none"
           >
-            <VideoVivo src={`/media/${p.id}-corto.mp4`} poster={`/media/${p.id}.webp`} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <VideoVivo src={`/media/${p.id}-corto.mp4`} poster={`/media/${p.id}.webp`} className="absolute inset-0 size-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-black via-black/45 via-35% to-transparent to-70%" aria-hidden="true" />
             <span className="absolute right-5 top-5 grid size-12 place-items-center rounded-full bg-black/50 backdrop-blur transition-colors duration-300 group-hover:bg-lima group-hover:text-black" aria-hidden="true">
               <Play className="size-5 translate-x-px fill-current" />
