@@ -1,36 +1,27 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { BrandsMarquee } from './components/BrandsMarquee';
-import { Services } from './components/Services';
-import { Portfolio } from './components/Portfolio';
-import { About } from './components/About';
-import { Packages } from './components/Packages';
-import { Faq } from './components/Faq';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { Menu } from './components/Menu';
+import { Portada } from './components/Portada';
+import { Resultados } from './components/Resultados';
+import { Proyectos } from './components/Proyectos';
+import { Servicios, SobreMi } from './components/Servicios';
+import { Cierre, Precio, Preguntas } from './components/Final';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <BrandsMarquee />
-        <Services />
-        <Portfolio />
-        <About />
-        <Packages />
-        <Faq />
-        <Contact />
+    <>
+      <Menu />
+      <main>
+        <Portada />
+        {/* Todo lo demás sube por encima de la portada */}
+        <div className="relative z-10 rounded-t-[2rem] bg-fondo lg:rounded-t-[3rem]">
+          <Resultados />
+          <Proyectos />
+          <Servicios />
+          <SobreMi />
+          <Precio />
+          <Preguntas />
+          <Cierre />
+        </div>
       </main>
-      <Footer />
-      <ScrollToTopButton />
-    </div>
+    </>
   );
 }

@@ -1,63 +1,73 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Cottorway';
+  src: url('/fonts/cottorway-xtrabold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@theme {
+  --color-lima: #b6ff00;
+  --color-fondo: #0d0d0d;
+  --color-panel: #191919;
+  --color-gris: #a6a6a6;
+  --font-titulo: 'Cottorway', 'Manrope', sans-serif;
+  --font-texto: 'Manrope', system-ui, sans-serif;
+}
+
 @layer base {
-  :root {
-    --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
-    background-color: #050505;
-    color: #ffffff;
-    overflow-x: hidden;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background-color: #050505;
-    color: #ffffff;
-    overflow-x: hidden;
-  }
-
-  section[id] {
-    scroll-margin-top: 5.5rem;
-  }
+  html { background: var(--color-fondo); scroll-behavior: smooth; }
+  body { font-family: var(--font-texto); background: var(--color-fondo); color: #fff; overflow-x: clip; }
+  h1, h2, h3, .titulo { font-family: var(--font-titulo); font-weight: 800; letter-spacing: -0.01em; line-height: 1.02; text-wrap: balance; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  :focus-visible { outline: 2px solid var(--color-lima); outline-offset: 4px; border-radius: 6px; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-lima); color: #000; }
 }
 
-@keyframes fer-marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+/* Portada: el video se funde con el fondo */
+.funde { mask-image: linear-gradient(to top, transparent 0%, #000 45%); }
+@media (min-width: 1024px) {
+  .funde { mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .5) 14%, #000 34%); }
+}
+.velo-portada { background: linear-gradient(to top, var(--color-fondo) 0%, rgb(13 13 13 / .82) 30%, transparent 62%); }
+@media (min-width: 1024px) {
+  .velo-portada { background: linear-gradient(to top, var(--color-fondo), transparent 26%); }
 }
 
-.fer-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: fer-marquee-scroll 36s linear infinite;
-  will-change: transform;
+/* Filas que corren */
+@keyframes correr { to { transform: translate3d(-50%, 0, 0); } }
+.corre { display: flex; width: max-content; animation: correr var(--dur, 40s) linear infinite; }
+.marcas:hover .corre { animation-play-state: paused; }
+.bordes { mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+.contorno { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .22); }
+
+/* Botón: la luz pasa al acercarse */
+.boton { position: relative; overflow: hidden; isolation: isolate; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.boton::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .75) 50%, transparent 65%); transform: translateX(-110%); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.boton:active { transform: scale(.97); }
+
+/* Servicios: el lima llena la palabra */
+.llena { background: linear-gradient(90deg, var(--color-lima) 50%, #fff 50%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .7s cubic-bezier(.2,.8,.2,1); }
+.activo .llena { background-position: 0 0; }
+
+@media (hover: hover) {
+  .boton:hover::after { transform: translateX(110%); }
+  .fila:hover .llena { background-position: 0 0; }
 }
 
-.fer-marquee-container:hover .fer-marquee-track,
-.fer-marquee-container:focus-within .fer-marquee-track,
-.fer-marquee-track[data-paused="true"] {
-  animation-play-state: paused;
+/* Proyectos: el que miras se abre */
+@media (min-width: 1024px) {
+  .paneles > * { flex: 1 1 0; transition: flex-grow .8s cubic-bezier(.2,.8,.2,1); }
+  .paneles > [data-abierto='true'] { flex-grow: 1.9; }
 }
+
+.pregunta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.pregunta[data-abierta='true'] { grid-template-rows: 1fr; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .fer-marquee-track {
-    animation: none !important;
-    transform: none !important;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  .corre { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
