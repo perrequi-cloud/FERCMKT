@@ -13,6 +13,7 @@ export const enlaces = {
   instagram: 'https://www.instagram.com/fercmkt/',
   tiktok: 'https://www.tiktok.com/@fercmkt',
   facebook: 'https://www.facebook.com/soyfercmkt',
+  youtube: 'https://www.youtube.com/@FERCMKT',
 };
 
 export const menu = [
