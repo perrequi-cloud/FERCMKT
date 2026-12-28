@@ -52,27 +52,26 @@ export interface Proyecto {
 /** Cada proyecto usa /media/<id>.webp, /media/<id>-corto.mp4 (sin sonido) y /media/<id>.mp4 (completo). */
 export const proyectos: Proyecto[] = [
   {
+    id: 'alma',
+    marca: 'Centro Psicológico Alma',
+    titulo: 'Psicología explicada de forma clara y cercana',
+    resumen: 'Un tema delicado contado en segundos, con textos animados, imágenes de apoyo y un color propio de la marca.',
+    datos: ['Edición', 'Color', 'Textos animados'],
+  },
+  {
+    id: 'jya',
+    marca: 'JYA Travel and Tourism',
+    titulo: 'Un video que da ganas de viajar',
+    resumen: 'De una idea simple a un reel con ritmo, destinos en pantalla y una invitación directa a escribir.',
+    datos: ['Edición', 'Color', 'Subtítulos y gráficos'],
+  },
+  {
     id: 'sozey',
     marca: 'Sozey Motos',
     titulo: '1.5 millones de vistas sin pagar publicidad',
     resumen: 'Idea, guion, grabación y edición de un reel para mostrar la mototaxi TVS King.',
     datos: ['1.1 M de alcance', '13.6 mil interacciones', '961 compartidos'],
     nota: 'Datos de Meta Business Suite. Publicado el 22 de julio de 2025.',
-  },
-  {
-    id: 'stone',
-    marca: 'Stone Rock Bar',
-    titulo: '85 conversaciones con S/49.91 de inversión',
-    resumen: 'Video y campaña en Meta Ads para llevar gente a las noches de rock en vivo.',
-    datos: ['S/0.59 por conversación', '3,618 personas alcanzadas', '6,824 impresiones'],
-    nota: 'Datos de Meta Ads. Campaña del 7 al 12 de julio de 2026.',
-  },
-  {
-    id: 'showgol',
-    marca: 'Showgol',
-    titulo: 'Un balón grabado como comercial',
-    resumen: 'Luces, planos de detalle, textos animados y música para lucir el producto.',
-    datos: ['Grabación', 'Edición', 'Animación de textos'],
   },
 ];
 
